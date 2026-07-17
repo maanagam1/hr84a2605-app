@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HR 84A 2605</title>
+
+    <!-- PWA Support -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="HR 84A 2605">
+    <!-- Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #f4f6f8;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --accent: #2563eb;
+        }
+
+        .dark-theme {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --accent: #3b82f6;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            transition: background-color 0.3s, color 0.3s;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Clean Premium Cards */
+        .premium-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        input, select {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Nav Bar at bottom */
+        .bottom-nav {
+            background-color: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding-bottom: env(safe-area-inset-bottom); /* For iPhones */
+        }
+
+        /* Tab Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-tab {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        /* PDF Print Styles */
+        .watermark-container { display: none; }
+        @media print {
+            body { background: white; color: black; display: block; }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            .tab-view { display: block !important; }
+            
+            .print-header {
+                text-align: center;
+                border-bottom: 2px solid #000;
+                padding-bottom: 15px;
+                margin-bottom: 20px;
+            }
+            .print-summary-bar {
+                display: flex;
+                justify-content: space-between;
+                margin-top: 15px;
+                padding-top: 10px;
+                border-top: 1px dashed #666;
+                font-weight: bold;
+            }
+            
+            /* Watermarks */
+            .watermark-container {
+                display: block;
+                position: fixed;
+                top: 0; left: 0; width: 100%; height: 100%;
+                z-index: -1;
+            }
+            .watermark {
+                position: absolute;
+                font-size: 60px;
+                color: rgba(0, 0, 0, 0.05);
+                transform: rotate(-45deg);
+                font-weight: bold;
+            }
+            .wm1 { top: 10%; left: 10%; }
+            .wm2 { top: 10%; left: 70%; }
+            .wm3 { top: 40%; left: 40%; }
+            .wm4 { top: 70%; left: 10%; }
+            .wm5 { top: 70%; left: 70%; }
+            .wm6 { top: 40%; left: 80%; }
+            .wm7 { top: 85%; left: 45%; }
+        }
+    </style>
+</head>
+<body class="dark-theme relative min-h-screen pb-24"> <!-- pb-24 ensures content doesn't hide behind bottom nav -->
+
+    <!-- Watermarks for PDF -->
+    <div class="watermark-container">
+        <div class="watermark wm1">2605</div>
+        <div class="watermark wm2">2605</div>
+        <div class="watermark wm3">2605</div>
+        <div class="watermark wm4">2605</div>
+        <div class="watermark wm5">2605</div>
+        <div class="watermark wm6">2605</div>
+        <div class="watermark wm7">2605</div>
+    </div>
+
+    <!-- Top App Header -->
+    <header class="premium-card rounded-none rounded-b-3xl p-5 flex justify-between items-center no-print sticky top-0 z-40 mx-0 md:mx-4 md:mt-4 md:rounded-3xl shadow-sm">
+        <h1 class="text-xl md:text-2xl font-black flex items-center gap-3 tracking-wide">
+            <div class="bg-blue-600 text-white p-2 rounded-xl shadow-lg shadow-blue-500/30">
+                <i class="fa-solid fa-truck-moving"></i>
+            </div>
+            HR 84A 2605
+        </h1>
+        <button onclick="toggleTheme()" class="bg-gray-100 dark:bg-gray-800 p-3 rounded-full text-gray-600 dark:text-gray-300 hover:scale-105 transition shadow-inner">
+            <i class="fa-solid fa-moon text-lg"></i>
+        </button>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="p-4 max-w-4xl mx-auto mt-2 no-print space-y-6">
+        
+        <!-- =================== TAB 1: DASHBOARD =================== -->
+        <div id="dashboard-view" class="tab-view animate-tab space-y-6">
+            
+            <!-- Smart Summary -->
+            <div class="premium-card p-5 border-l-4 border-green-500 flex items-start gap-3" id="ai-summary">
+                <div class="text-2xl mt-1">🤖</div>
+                <div>
+                    <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Smart Summary</h4>
+                    <span id="smart-text" class="text-sm md:text-base font-medium">Loading data...</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Cards (2x2 Grid) -->
+            <div class="grid grid-cols-2 gap-4">
+                <div class="premium-card p-5 text-center flex flex-col justify-center gap-2">
+                    <div class="w-10 h-10 mx-auto bg-blue-100 dark:bg-blue-900/30 text-blue-500 rounded-full flex items-center justify-center mb-1">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wide">Opening Balance</h3>
+                    <p class="text-2xl font-black text-blue-500" id="dash-opening">₹0</p>
+                </div>
+                
+                <div class="premium-card p-5 text-center flex flex-col justify-center gap-2">
+                    <div class="w-10 h-10 mx-auto bg-green-100 dark:bg-green-900/30 text-green-500 rounded-full flex items-center justify-center mb-1">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wide">Total Earning</h3>
+                    <p class="text-2xl font-black text-green-500" id="dash-earning">₹0</p>
+                </div>
+                
+                <div class="premium-card p-5 text-center flex flex-col justify-center gap-2">
+                    <div class="w-10 h-10 mx-auto bg-red-100 dark:bg-red-900/30 text-red-500 rounded-full flex items-center justify-center mb-1">
+                        <i class="fa-solid fa-arrow-trend-down"></i>
+                    </div>
+                    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wide">Total Expense</h3>
+                    <p class="text-2xl font-black text-red-500" id="dash-expense">₹0</p>
+                </div>
+                
+                <div class="premium-card p-5 text-center flex flex-col justify-center gap-2 relative overflow-hidden">
+                    <div class="absolute -right-4 -top-4 opacity-10 text-6xl text-purple-500">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div class="w-10 h-10 mx-auto bg-purple-100 dark:bg-purple-900/30 text-purple-500 rounded-full flex items-center justify-center mb-1">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wide">Net Profit</h3>
+                    <p class="text-2xl font-black text-purple-500" id="dash-profit">₹0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- =================== TAB 2: ADD ENTRY =================== -->
+        <div id="entry-view" class="tab-view hidden space-y-6">
+            <div class="premium-card p-6 md:p-8">
+                <div class="flex justify-between items-center mb-6 border-b border-gray-200 dark:border-gray-700 pb-4">
+                    <h2 class="text-xl font-bold"><i class="fa-solid fa-pen-to-square text-blue-500 mr-2"></i> New Record</h2>
+                </div>
+                
+                <form id="entryForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-500 mb-2">Date</label>
+                        <input type="date" id="date" class="w-full p-4 rounded-xl font-bold text-lg" required>
+                    </div>
+                    
+                    <div class="bg-green-50 dark:bg-green-900/10 p-4 rounded-2xl border border-green-200 dark:border-green-800">
+                        <label class="block text-sm font-bold text-green-600 dark:text-green-400 mb-2">Total Earning (₹)</label>
+                        <input type="number" id="earning" class="w-full p-4 rounded-xl font-black text-2xl text-green-600 bg-white dark:bg-gray-800 shadow-sm" placeholder="0" required>
+                    </div>
+                    
+                    <div class="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-2xl border border-gray-200 dark:border-gray-700">
+                        <label class="block text-sm font-bold text-gray-500 mb-2">CNG Expense (₹)</label>
+                        <div id="cng-container" class="space-y-3">
+                            <div class="flex gap-2">
+                                <input type="number" class="cng-input w-full p-4 rounded-xl font-bold text-lg bg-white dark:bg-gray-800" placeholder="0">
+                                <button type="button" onclick="addCngInput()" class="bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-500 hover:text-white px-5 rounded-xl font-black text-2xl transition shadow-sm" title="Add another CNG">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50 dark:bg-red-900/10 p-4 rounded-2xl border border-red-200 dark:border-red-800">
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="block text-sm font-bold text-red-500">Daily EMI (₹)</label>
+                            
+                            <!-- Toggle Button -->
+                            <label class="flex items-center gap-2 cursor-pointer bg-white dark:bg-gray-800 px-3 py-1.5 rounded-full shadow-sm border border-gray-200 dark:border-gray-700">
+                                <input type="checkbox" id="emi-toggle" checked onchange="toggleEmi()" class="w-4 h-4 text-blue-600 rounded cursor-pointer">
+                                <span id="emi-status" class="text-xs font-bold text-green-500">ON</span>
+                            </label>
+                        </div>
+                        <input type="number" id="emi" class="w-full p-4 rounded-xl font-black text-xl text-red-500 bg-white dark:bg-gray-800 shadow-sm transition-opacity duration-200" value="801">
+                    </div>
+
+                    <div class="bg-gray-50 dark:bg-gray-800/50 p-4 rounded-2xl border border-gray-200 dark:border-gray-700">
+                        <label class="block text-sm font-bold text-gray-500 mb-2">Other Expense (₹)</label>
+                        <input type="number" id="other" class="w-full p-4 rounded-xl font-bold text-lg bg-white dark:bg-gray-800" placeholder="0">
+                    </div>
+                    
+                    <button type="button" id="saveBtn" onclick="saveEntry()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-4 px-4 rounded-xl transition shadow-xl shadow-blue-500/30 text-lg mt-2">
+                        SAVE ENTRY
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- =================== TAB 3: RECORDS =================== -->
+        <div id="records-view" class="tab-view hidden space-y-6">
+            
+            <!-- Quick Actions -->
+            <div class="grid grid-cols-3 gap-3">
+                <button onclick="window.print()" class="premium-card p-4 flex flex-col items-center gap-2 hover:bg-red-50 dark:hover:bg-red-900/20 text-red-500 font-bold transition">
+                    <i class="fa-solid fa-file-pdf text-2xl"></i>
+                    <span class="text-xs tracking-wide">PDF</span>
+                </button>
+                <button onclick="backupJSON()" class="premium-card p-4 flex flex-col items-center gap-2 hover:bg-green-50 dark:hover:bg-green-900/20 text-green-500 font-bold transition">
+                    <i class="fa-solid fa-cloud-arrow-down text-2xl"></i>
+                    <span class="text-xs tracking-wide">Backup</span>
+                </button>
+                <label class="premium-card p-4 flex flex-col items-center gap-2 hover:bg-yellow-50 dark:hover:bg-yellow-900/20 text-yellow-500 font-bold cursor-pointer transition">
+                    <i class="fa-solid fa-cloud-arrow-up text-2xl"></i>
+                    <span class="text-xs tracking-wide">Restore</span>
+                    <input type="file" id="restoreFile" class="hidden" accept=".json" onchange="restoreJSON(event)">
+                </label>
+            </div>
+
+            <!-- Records Table -->
+            <div class="premium-card overflow-hidden">
+                <div class="p-4 md:p-6 border-b border-gray-200 dark:border-gray-700 flex flex-col md:flex-row justify-between md:items-center gap-3">
+                    <h2 class="text-lg font-bold"><i class="fa-solid fa-clock-rotate-left text-blue-500 mr-2"></i> History</h2>
+                    <div class="flex items-center gap-2 bg-gray-100 dark:bg-gray-800 p-1.5 rounded-lg border border-gray-200 dark:border-gray-700">
+                        <input type="month" id="monthFilter" class="p-1.5 rounded bg-transparent border-none outline-none font-bold text-sm" onchange="updateUI()">
+                        <button onclick="clearFilter()" class="bg-gray-300 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-red-500 hover:text-white px-3 py-1.5 rounded text-xs font-bold transition">Clear</button>
+                    </div>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm whitespace-nowrap">
+                        <thead class="bg-gray-50 dark:bg-gray-800 text-gray-500 dark:text-gray-400 text-xs uppercase tracking-wider">
+                            <tr>
+                                <th class="p-4 font-bold">Date</th>
+                                <th class="p-4 font-bold">Earn</th>
+                                <th class="p-4 font-bold">CNG</th>
+                                <th class="p-4 font-bold">EMI</th>
+                                <th class="p-4 font-bold">Other</th>
+                                <th class="p-4 font-bold text-blue-500">Profit</th>
+                                <th class="p-4 font-bold text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody" class="divide-y divide-gray-100 dark:divide-gray-800 font-medium">
+                            <!-- Data injected via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="text-center pt-6 pb-2 text-gray-400 font-bold tracking-widest text-xs uppercase no-print">
+            Made By Maan Agam
+        </div>
+    </main>
+
+    <!-- Print Header (Hidden on screen) -->
+    <div class="print-header hidden print-only">
+        <h1 id="printTitle" style="font-size: 24px; font-weight: bold; text-transform: uppercase;">SUMMARY REPORT</h1>
+        <p>Vehicle: HR 84A 2605 | Watermark: 2605</p>
+        <div class="print-summary-bar">
+            <span>Total Earning: <span id="printEarn" style="color: green;">₹0</span></span>
+            <span>Total Expense: <span id="printExp" style="color: red;">₹0</span></span>
+            <span>Net Profit: <span id="printProfit" style="color: blue;">₹0</span></span>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav fixed bottom-0 left-0 w-full no-print z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+        <div class="flex justify-around items-center px-2 py-2 max-w-md mx-auto">
+            
+            <button id="nav-dashboard" onclick="switchTab('dashboard')" class="nav-btn flex flex-col items-center gap-1 text-blue-600 transition-all duration-200 w-20 py-2 rounded-xl">
+                <i class="fa-solid fa-chart-pie text-xl mb-1"></i>
+                <span class="text-[11px] font-bold">Home</span>
+            </button>
+            
+            <button id="nav-entry" onclick="switchTab('entry')" class="nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-blue-500 transition-all duration-200 w-20 relative">
+                <div class="bg-blue-600 text-white rounded-2xl w-14 h-14 flex items-center justify-center mb-1 shadow-lg shadow-blue-500/40 absolute -top-6 border-4 border-[var(--card-bg)]">
+                    <i class="fa-solid fa-plus text-xl"></i>
+                </div>
+                <span class="text-[11px] font-bold mt-7">Entry</span>
+            </button>
+            
+            <button id="nav-records" onclick="switchTab('records')" class="nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-blue-500 transition-all duration-200 w-20 py-2 rounded-xl">
+                <i class="fa-solid fa-folder-open text-xl mb-1"></i>
+                <span class="text-[11px] font-bold">Records</span>
+            </button>
+
+        </div>
+    </nav>
+
+    <script>
+        // Default Date Setup
+        document.getElementById('date').valueAsDate = new Date();
+
+        let entries = JSON.parse(localStorage.getItem('finance_entries')) || [];
+        let editingId = null;
+
+        // Theme Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
+        }
+
+        // Native Tab Switcher (Scroll reset included)
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-view').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('animate-tab');
+            });
+            
+            document.querySelectorAll('.nav-btn').forEach(el => {
+                if(el.id !== 'nav-entry') {
+                    el.classList.remove('text-blue-600');
+                    el.classList.add('text-gray-400');
+                }
+            });
+
+            const activeView = document.getElementById(tabId + '-view');
+            activeView.classList.remove('hidden');
+            void activeView.offsetWidth; // trigger reflow
+            activeView.classList.add('animate-tab');
+
+            const activeBtn = document.getElementById('nav-' + tabId);
+            if(tabId !== 'entry') {
+                activeBtn.classList.remove('text-gray-400');
+                activeBtn.classList.add('text-blue-600');
+            }
+
+            // Scroll to top automatically when changing tabs
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Add CNG Input Row
+        function addCngInput() {
+            const div = document.createElement('div');
+            div.className = 'flex gap-2 mt-3 animate-tab';
+            div.innerHTML = `
+                <input type="number" class="cng-input w-full p-4 rounded-xl font-bold text-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700" placeholder="0">
+                <button type="button" onclick="this.parentElement.remove()" class="bg-red-50 dark:bg-red-900/30 text-red-500 hover:bg-red-500 hover:text-white px-5 rounded-xl font-black text-2xl transition shadow-sm" title="Remove">-</button>
+            `;
+            document.getElementById('cng-container').appendChild(div);
+        }
+
+        // Toggle EMI Logic
+        function toggleEmi() {
+            const toggle = document.getElementById('emi-toggle');
+            const emiInput = document.getElementById('emi');
+            const statusText = document.getElementById('emi-status');
+            
+            if(toggle.checked) {
+                emiInput.disabled = false;
+                emiInput.classList.remove('opacity-40');
+                statusText.innerText = "ON";
+                statusText.classList.replace('text-red-500', 'text-green-500');
+            } else {
+                emiInput.disabled = true;
+                emiInput.classList.add('opacity-40');
+                statusText.innerText = "OFF";
+                statusText.classList.replace('text-green-500', 'text-red-500');
+            }
+        }
+
+        // Save Entry
+        function saveEntry() {
+            const date = document.getElementById('date').value;
+            const earning = parseFloat(document.getElementById('earning').value) || 0;
+            
+            const isEmiEnabled = document.getElementById('emi-toggle').checked;
+            const emi = isEmiEnabled ? (parseFloat(document.getElementById('emi').value) || 0) : 0;
+            const other = parseFloat(document.getElementById('other').value) || 0;
+
+            let cng = 0;
+            document.querySelectorAll('.cng-input').forEach(input => {
+                cng += parseFloat(input.value) || 0;
+            });
+
+            if(!date) {
+                alert("Please select a date!");
+                return;
+            }
+
+            const totalExpense = cng + emi + other;
+            const netProfit = earning - totalExpense;
+
+            if (editingId) {
+                const index = entries.findIndex(e => e.id === editingId);
+                if(index !== -1) {
+                    entries[index] = { id: editingId, date, earning, cng, emi, other, totalExpense, netProfit };
+                }
+                editingId = null; 
+                document.getElementById('saveBtn').innerText = "SAVE ENTRY";
+                alert("Entry Updated Successfully!");
+            } else {
+                const entry = { id: Date.now(), date, earning, cng, emi, other, totalExpense, netProfit };
+                entries.push(entry);
+                alert("Entry Saved Successfully!");
+            }
+            
+            entries.sort((a, b) => new Date(b.date) - new Date(a.date));
+            localStorage.setItem('finance_entries', JSON.stringify(entries));
+            
+            resetForm();
+            updateUI();
+            
+            // Switch back to Dashboard automatically
+            switchTab('dashboard');
+        }
+
+        // Reset Form
+        function resetForm() {
+            document.getElementById('earning').value = '';
+            document.getElementById('other').value = '';
+            
+            document.getElementById('cng-container').innerHTML = `
+                <div class="flex gap-2">
+                    <input type="number" class="cng-input w-full p-4 rounded-xl font-bold text-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700" placeholder="0">
+                    <button type="button" onclick="addCngInput()" class="bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-500 hover:text-white px-5 rounded-xl font-black text-2xl transition shadow-sm" title="Add another CNG">+</button>
+                </div>
+            `;
+
+            document.getElementById('emi-toggle').checked = true;
+            document.getElementById('emi').value = '801';
+            toggleEmi(); 
+        }
+
+        // Edit Entry
+        function editEntry(id) {
+            const entry = entries.find(e => e.id === id);
+            if(!entry) return;
+
+            switchTab('entry');
+
+            editingId = id;
+            document.getElementById('date').value = entry.date;
+            document.getElementById('earning').value = entry.earning || '';
+            document.getElementById('other').value = entry.other || '';
+
+            if (entry.emi !== undefined && entry.emi > 0) {
+                document.getElementById('emi-toggle').checked = true;
+                document.getElementById('emi').value = entry.emi;
+            } else {
+                document.getElementById('emi-toggle').checked = false;
+                document.getElementById('emi').value = '801'; 
+            }
+            toggleEmi();
+
+            document.getElementById('cng-container').innerHTML = `
+                <div class="flex gap-2">
+                    <input type="number" class="cng-input w-full p-4 rounded-xl font-bold text-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700" value="${entry.cng || ''}">
+                    <button type="button" onclick="addCngInput()" class="bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-500 hover:text-white px-5 rounded-xl font-black text-2xl transition shadow-sm">+</button>
+                </div>
+            `;
+
+            document.getElementById('saveBtn').innerText = "UPDATE ENTRY";
+        }
+
+        // WhatsApp Share
+        function shareWhatsApp(id) {
+            const entry = entries.find(e => e.id === id);
+            if(!entry) return;
+
+            const message = `📊 *HR 84A 2605 Record* 📊
+📅 *Date:* ${entry.date}
+
+💰 *Total Earning:* ₹${entry.earning}
+⛽ *Total CNG:* ₹${entry.cng}
+🏦 *Daily EMI:* ₹${entry.emi || 0}
+💸 *Other Expense:* ₹${entry.other || 0}
+➖ *Total Expense:* ₹${entry.totalExpense}
+
+✅ *NET PROFIT:* ₹${entry.netProfit}`;
+
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
+        }
+
+        // Clear Month Filter
+        function clearFilter() {
+            document.getElementById('monthFilter').value = '';
+            updateUI();
+        }
+
+        // Update Dashboard and Table UI
+        function updateUI() {
+            let totalEarn = 0, totalExp = 0, totalProfit = 0;
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            const monthFilter = document.getElementById('monthFilter').value;
+            let displayEntries = entries;
+
+            if (monthFilter) {
+                displayEntries = entries.filter(e => e.date.startsWith(monthFilter));
+                document.getElementById('printTitle').innerText = `MONTHLY SUMMARY REPORT (${monthFilter})`;
+            } else {
+                document.getElementById('printTitle').innerText = "OVERALL SUMMARY REPORT";
+            }
+
+            displayEntries.forEach((e) => {
+                totalEarn += e.earning;
+                totalExp += e.totalExpense;
+                totalProfit += e.netProfit;
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-gray-100 dark:hover:bg-gray-700/50 transition';
+                tr.innerHTML = `
+                    <td class="p-4">${e.date.substring(5)}</td>
+                    <td class="p-4 text-green-600 dark:text-green-400 font-black">₹${e.earning}</td>
+                    <td class="p-4 text-gray-600 dark:text-gray-300">₹${e.cng}</td>
+                    <td class="p-4 text-red-500 font-bold">₹${e.emi !== undefined ? e.emi : 0}</td>
+                    <td class="p-4 text-gray-600 dark:text-gray-300">₹${e.other || 0}</td>
+                    <td class="p-4 font-black text-blue-600 dark:text-blue-400">₹${e.netProfit}</td>
+                    <td class="p-4 no-print flex gap-4 justify-center">
+                        <button onclick="editEntry(${e.id})" class="text-blue-500 hover:text-blue-700 transform hover:scale-110 transition bg-blue-50 dark:bg-blue-900/20 p-2 rounded-lg" title="Edit">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button onclick="shareWhatsApp(${e.id})" class="text-green-500 hover:text-green-700 transform hover:scale-110 transition bg-green-50 dark:bg-green-900/20 p-2 rounded-lg" title="WhatsApp">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </button>
+                        <button onclick="deleteEntry(${e.id})" class="text-red-500 hover:text-red-700 transform hover:scale-110 transition bg-red-50 dark:bg-red-900/20 p-2 rounded-lg" title="Delete">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Update Dashboards Numbers
+            document.getElementById('dash-earning').innerText = `₹${totalEarn}`;
+            document.getElementById('dash-expense').innerText = `₹${totalExp}`;
+            document.getElementById('dash-profit').innerText = `₹${totalProfit}`;
+            document.getElementById('dash-opening').innerText = `₹${Math.max(0, totalProfit - (displayEntries[0] ? displayEntries[0].netProfit : 0))}`;
+
+            // Update Print Elements
+            document.getElementById('printEarn').innerText = `₹${totalEarn}`;
+            document.getElementById('printExp').innerText = `₹${totalExp}`;
+            document.getElementById('printProfit').innerText = `₹${totalProfit}`;
+
+            // Smart AI Summary
+            const aiText = document.getElementById('smart-text');
+            if(entries.length >= 2) {
+                const today = entries[0].netProfit;
+                const yesterday = entries[1].netProfit;
+                const diff = today - yesterday;
+                
+                if(diff > 0) {
+                    aiText.innerHTML = `Pichli entry se <strong class="text-green-500">₹${diff} zyada</strong> profit!`;
+                } else if(diff < 0) {
+                    aiText.innerHTML = `Pichli entry se <strong class="text-red-500">₹${Math.abs(diff)} kam</strong> profit.`;
+                } else {
+                    aiText.innerHTML = `Pichli entry jitna hi profit (₹${today}).`;
+                }
+            } else if (entries.length === 1) {
+                aiText.innerHTML = `Ek aur entry add karein summary ke liye.`;
+            } else {
+                aiText.innerHTML = `Koi data nahi hai.`;
+            }
+        }
+
+        // Delete Function
+        function deleteEntry(id) {
+            if(confirm("Delete this entry forever?")) {
+                entries = entries.filter(e => e.id !== id);
+                localStorage.setItem('finance_entries', JSON.stringify(entries));
+                updateUI();
+            }
+        }
+
+        // JSON Backup
+        function backupJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(entries));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href",     dataStr);
+            downloadAnchorNode.setAttribute("download", "HR_84A_2605_backup.json");
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+        }
+
+        // JSON Restore
+        function restoreJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    if(Array.isArray(importedData)) {
+                        entries = importedData;
+                        localStorage.setItem('finance_entries', JSON.stringify(entries));
+                        updateUI();
+                        alert("Backup Restored Successfully!");
+                    } else {
+                        alert("Invalid file format.");
+                    }
+                } catch (err) {
+                    alert("Error parsing JSON file.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Initial Setup
+        toggleEmi(); 
+        updateUI();
+
+        // Register Service Worker for offline/app support
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js').catch(err => {
+                    console.log('Service worker registration failed:', err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
